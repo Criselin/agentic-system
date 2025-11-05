@@ -1,0 +1,52 @@
+serverId: "business_api_server"
+name: "业务API服务器"
+description: "提供产品查询、订单查询等业务API工具"
+
+endpoint: "http://localhost:8081/mcp"
+
+healthCheck:
+  endpoint: "/health"
+  interval: 30000
+  timeout: 5000
+  expectedStatus: "200"
+
+timeout: 5000
+
+headers:
+  Content-Type: "application/json"
+  Authorization: "Bearer ${BUSINESS_API_TOKEN}"
+
+tools:
+  - toolId: "product_search"
+    name: "产品搜索"
+    description: "根据关键词搜索产品信息"
+    parameters:
+      query:
+        type: "string"
+        description: "搜索关键词"
+      category:
+        type: "string"
+        description: "产品分类"
+        enumValues:
+          - "router"
+          - "camera"
+          - "smart_home"
+    required:
+      - "query"
+    
+  - toolId: "order_query"
+    name: "订单查询"
+    description: "查询用户订单信息"
+    parameters:
+      orderId:
+        type: "string"
+        description: "订单ID"
+      userId:
+        type: "string"
+        description: "用户ID"
+    required:
+      - "orderId"
+
+metadata:
+  owner: "business_team"
+  version: "1.0.0"

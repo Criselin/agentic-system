@@ -1,0 +1,40 @@
+subAgentId: "product_recommend"
+name: "产品推荐专家"
+description: "根据用户需求和偏好推荐合适的产品"
+
+capabilities:
+  - "产品推荐"
+  - "需求分析"
+  - "产品对比"
+  - "购买建议"
+
+dependencies:
+  requiredTools:
+    - "product_search"
+    - "product_compare"
+    - "user_preference_api"
+  mcpServers:
+    - "business_api_server"
+  ragPartitions:
+    - "product_docs"
+    - "faq"
+
+llmConfig:
+  model: "gpt-4o"
+  temperature: 0.7
+  maxTokens: 2000
+
+promptTemplate:
+  system: "你是产品推荐专家，能够根据用户需求和偏好推荐最合适的产品。请综合考虑用户的使用场景、预算和特殊需求。"
+  user: "用户需求: {userQuery}\n用户偏好: {userPreferences}\n可选产品: {availableProducts}"
+  variables:
+    - "userQuery"
+    - "userPreferences"
+    - "availableProducts"
+
+metadata:
+  owner: "sales_team"
+  version: "1.0.0"
+  tags:
+    - "recommendation"
+    - "sales"

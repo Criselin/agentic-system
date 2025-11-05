@@ -1,0 +1,38 @@
+subAgentId: "product_qa"
+name: "产品问答专家"
+description: "专门回答产品相关问题，包括功能、规格、使用方法等"
+
+capabilities:
+  - "产品功能介绍"
+  - "产品规格查询"
+  - "使用方法指导"
+  - "产品对比分析"
+
+dependencies:
+  requiredTools:
+    - "product_search"
+    - "product_compare"
+  mcpServers:
+    - "business_api_server"
+  ragPartitions:
+    - "product_docs"
+    - "faq"
+
+llmConfig:
+  model: "gpt-4o-mini"
+  temperature: 0.5
+  maxTokens: 1500
+
+promptTemplate:
+  system: "你是产品专家，熟悉所有产品的功能和规格。请基于产品文档和工具结果提供准确、详细的产品信息。"
+  user: "用户问题: {userQuery}\n产品信息: {productInfo}"
+  variables:
+    - "userQuery"
+    - "productInfo"
+
+metadata:
+  owner: "product_team"
+  version: "1.0.0"
+  tags:
+    - "product"
+    - "qa"

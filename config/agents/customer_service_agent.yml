@@ -1,0 +1,31 @@
+agentId: "customer_service_agent"
+name: "智能客服助手"
+description: "为客户提供产品咨询、故障诊断和问题解决服务"
+
+capabilities:
+  subAgents:
+    - "product_qa"
+    - "trouble_shooting"
+    - "product_recommend"
+  ragPartitions:
+    - "product_docs"
+    - "tech_support"
+    - "faq"
+  memoryScope: "user"
+  mcpServers:
+    - "business_api_server"
+    - "diagnostic_tool_server"
+
+loopStrategy:
+  mode: "REACT"
+  maxIterations: 5
+  timeout: 30000
+  observeModel: "gpt-4o-mini"
+  synthesizeModel: "gpt-4o"
+
+metadata:
+  owner: "customer_service_team"
+  version: "1.0.0"
+  tags:
+    - "customer_service"
+    - "support"

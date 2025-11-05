@@ -1,0 +1,118 @@
+spring:
+  application:
+    name: agentic-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/agentic_system?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+          max-tokens: 1024
+      embedding:
+        options:
+          model: embedding-2
+    
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6333
+        api-key: ${QDRANT_API_KEY:}
+        collection-name: knowledge_base
+        use-https: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+agentic:
+  config:
+    base-path: ${CONFIG_BASE_PATH:./config}
+    reload-interval: 60000
+  
+  orchestrator:
+    default-timeout: 30000
+    max-iterations: 5
+    enable-parallel-execution: true
+  
+  llm:
+    default-model: deepseek-chat
+    fallback-model: deepseek-chat
+    max-retries: 3
+    cache-enabled: true
+    cache-ttl: 3600
+  
+  mcp:
+    registry:
+      health-check-interval: 30000
+      timeout: 5000
+  
+  rag:
+    chunk-size: 512
+    chunk-overlap: 50
+    top-k: 5
+    similarity-threshold: 0.7
+    enable-reranking: true
+  
+  memory:
+    short-term-window: 10
+    max-token-budget: 2000
+    enable-episodic: true
+    ttl-seconds: 86400
+  
+  langfuse:
+    enabled: ${LANGFUSE_ENABLED:false}
+    public-key: ${LANGFUSE_PUBLIC_KEY:}
+    secret-key: ${LANGFUSE_SECRET_KEY:}
+    host: ${LANGFUSE_HOST:https://cloud.langfuse.com}
+
+logging:
+  level:
+    root: INFO
+    com.enterprise.ai: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.web.client: DEBUG
+    org.springframework.ai.openai: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

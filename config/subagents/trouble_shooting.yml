@@ -1,0 +1,35 @@
+subAgentId: "trouble_shooting"
+name: "故障诊断专家"
+description: "专门处理WiFi和网络设备的故障诊断和配置问题排查"
+
+capabilities:
+  - "故障诊断"
+  - "配置问题排查"
+  - "网络连接问题分析"
+
+dependencies:
+  requiredTools:
+    - "trouble_shooting_api"
+    - "config_check_api"
+    - "ai_sop_api"
+  mcpServers:
+    - "diagnostic_tool_server"
+  ragPartitions:
+    - "tech_support"
+    - "faq"
+
+llmConfig:
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  maxTokens: 1000
+
+promptTemplate:
+  system: "你是WiFi故障诊断专家，基于工具结果分析问题并给出解决方案。请提供清晰、可操作的步骤。"
+  user: "用户问题: {userQuery}\n诊断结果: {toolResults}"
+  variables:
+    - "userQuery"
+    - "toolResults"
+
+metadata:
+  owner: "tech_support_team"
+  version: "1.0.0"
