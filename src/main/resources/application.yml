@@ -31,18 +31,35 @@ spring:
           max-wait: -1ms
   
   ai:
+    # LLM Provider: openai, azure, or deepseek
+    llm:
+      provider: ${LLM_PROVIDER:openai}
+
+    # OpenAI Configuration
     openai:
-      api-key: ${DEEPSEEK_API_KEY}
-      base-url: https://api.deepseek.com
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
       chat:
         options:
-          model: deepseek-chat
+          model: ${OPENAI_MODEL:gpt-4o}
           temperature: 0.7
-          max-tokens: 1024
+          max-tokens: 2000
       embedding:
         options:
-          model: embedding-2
-    
+          model: text-embedding-3-small
+
+    # Azure OpenAI Configuration
+    azure:
+      openai:
+        api-key: ${AZURE_OPENAI_API_KEY:}
+        endpoint: ${AZURE_OPENAI_ENDPOINT:}
+        deployment-name: ${AZURE_OPENAI_DEPLOYMENT:gpt-4}
+        chat:
+          options:
+            temperature: 0.7
+            max-tokens: 2000
+
+    # Vector Store Configuration
     vectorstore:
       qdrant:
         host: localhost

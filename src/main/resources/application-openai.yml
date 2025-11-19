@@ -1,0 +1,13 @@
+# OpenAI Configuration Profile
+spring:
+  ai:
+    llm:
+      provider: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://api.openai.com
+      chat:
+        options:
+          model: gpt-4o
+          temperature: 0.7
+          max-tokens: 2000

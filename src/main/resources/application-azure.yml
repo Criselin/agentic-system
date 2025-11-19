@@ -1,0 +1,14 @@
+# Azure OpenAI Configuration Profile
+spring:
+  ai:
+    llm:
+      provider: azure
+    azure:
+      openai:
+        api-key: ${AZURE_OPENAI_API_KEY}
+        endpoint: ${AZURE_OPENAI_ENDPOINT}
+        deployment-name: ${AZURE_OPENAI_DEPLOYMENT:gpt-4}
+        chat:
+          options:
+            temperature: 0.7
+            max-tokens: 2000
